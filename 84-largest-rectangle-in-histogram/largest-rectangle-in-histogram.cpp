@@ -1,40 +1,72 @@
 class Solution {
 public:
     int largestRectangleArea(vector<int>& heights) {
-        int maxArea=0;
         int n=heights.size();
         vector<int>left(n,0);
         vector<int>right(n,0);
-        stack<int>s;
 
-        //left Smaller
+        stack<int>st;
+
         for(int i=0;i<n;i++){
-            while(s.size()>0 && heights[s.top()]>=heights[i]){
-                s.pop();
+            while(st.size()>0 && heights[st.top()]>=heights[i]){
+                st.pop();
             }
-            left[i]=s.empty() ? -1:s.top();
-            s.push(i);
+            if(st.size()==0) left[i]=-1;
+            else left[i]=st.top();
+
+            st.push(i);
         }
-        while(!s.empty()){
-            s.pop();
+
+        while(!st.empty()){
+            st.pop();
         }
-        
-        //right Smaller
         for(int i=n-1;i>=0;i--){
-            while(s.size()>0 && heights[s.top()]>=heights[i]){
-                s.pop();
+            while(st.size()>0 && heights[st.top()]>=heights[i]){
+                st.pop();
             }
-            right[i]=s.empty() ? n:s.top();
-            s.push(i);
+            if(st.size()==0) right[i]=n;
+            else right[i]=st.top();
+
+            st.push(i);
         }
+
+        int ans=0;
 
         for(int i=0;i<n;i++){
             int height=heights[i];
             int width=right[i]-left[i]-1;
 
             int area=height*width;
-            maxArea=max(area,maxArea);
+
+            ans=max(ans,area);
         }
-        return maxArea;
+        return ans;
+
     }
 };
+
+// class Solution {
+// public:
+//     int largestRectangleArea(vector<int>& heights) {
+//         int n=heights.size();
+//         int maxArea=0;
+
+//         for(int i=0;i<n;i++){
+//             int height=heights[i];
+
+//             int left=i;
+//             int right=i;
+
+//             while(left>=0 && heights[left]>=height){
+//                 left--;
+//             }
+//             while(right<n && heights[right]>=height){
+//                 right++;
+//             }
+//             int width=right-left-1;
+
+//             maxArea=max(maxArea,height*width);
+//         }
+//         return maxArea;
+//     }
+// };
