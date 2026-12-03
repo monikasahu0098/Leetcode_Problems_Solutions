@@ -3,23 +3,21 @@ public:
     int longestOnes(vector<int>& nums, int k) {
         int n=nums.size();
 
-        int zeroCnt=0;
         int maxOnes=0;
+        int zeroCnt=0;
 
-        int st=0;
-
-        for(int end=0;end<n;end++){
-            if(nums[end]==0){
+        int i=0;
+        for(int j=0;j<n;j++){
+            if(nums[j]==0){
                 zeroCnt++;
             }
-
             while(zeroCnt>k){
-                if(nums[st]==0){
+                if(nums[i]==0){
                     zeroCnt--;
                 }
-                st++;
+                i++;
             }
-            maxOnes=max(maxOnes, end-st+1);
+            maxOnes=max(maxOnes,j-i+1);
         }
         return maxOnes;
     }
