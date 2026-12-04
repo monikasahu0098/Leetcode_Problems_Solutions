@@ -2,6 +2,7 @@ class Solution {
     public int maxSum(int[][] grid) {
         int m=grid.length;
         int n=grid[0].length;
+        if(m<3 || n<3) return 0;
 
         int maxSum=Integer.MIN_VALUE;
 
