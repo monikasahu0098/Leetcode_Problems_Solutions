@@ -30,6 +30,7 @@ public:
         }
         ListNode* delNode=prev->next;
         prev->next=prev->next->next;
+        delete delNode;
         return head;
     }
 };
