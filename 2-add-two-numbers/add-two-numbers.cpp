@@ -27,7 +27,8 @@ public:
             }
 
             carry=sum/10;
-            curr->next=new ListNode(sum%10);
+            ListNode* newSum=new ListNode(sum%10);
+            curr->next=newSum;
             curr=curr->next;
         }
         return dummy->next;
