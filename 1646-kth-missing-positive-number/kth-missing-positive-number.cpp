@@ -6,9 +6,9 @@ public:
         int i=0;
         int j=n-1;
 
-        int mid=-1;
+       
         while(i<=j){
-            mid=i+(j-i)/2;
+            int mid=i+(j-i)/2;
             int missing=nums[mid]-(mid+1);
 
             if(missing<k){
