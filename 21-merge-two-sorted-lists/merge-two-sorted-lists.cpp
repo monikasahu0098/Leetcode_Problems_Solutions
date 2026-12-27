@@ -11,7 +11,6 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* h1, ListNode* h2) {
-
         if(h1==NULL || h2==NULL){
             if(h1==NULL) return h2;
             else return h1;
