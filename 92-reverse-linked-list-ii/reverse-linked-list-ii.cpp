@@ -17,7 +17,7 @@ public:
         ListNode* dummy=new ListNode(0,head);
         ListNode* prev=dummy;
 
-        for(int i=0;i<left-1;i++){
+        for(int i=0;i<(left-1);i++){
             prev=prev->next;
         }
         ListNode* curr=prev->next;
