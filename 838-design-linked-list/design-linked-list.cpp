@@ -49,6 +49,7 @@ public:
         }else{
             tail->next=newNode;
             tail=newNode;
+            tail->next=NULL;
         }
     }
     
