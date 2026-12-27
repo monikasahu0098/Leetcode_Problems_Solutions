@@ -8,25 +8,25 @@ public:
         next=NULL;
     }
 };
+
 class MyLinkedList {
     Node* head;
     Node* tail;
 public:
-
     MyLinkedList() {
-        head=NULL;
-        tail=NULL;
+        head=tail=NULL;
     }
     
     int get(int index) {
-        if(index < 0) return -1;
-        int i=0;
         Node* temp=head;
-        while(temp != NULL &&  i != index){
+        int i=0;
+        while(temp != NULL && i != index){
             i++;
             temp=temp->next;
         }
-        if(temp==NULL) return -1;
+        if(temp==NULL){
+            return -1;
+        }
         return temp->data;
     }
     
@@ -35,10 +35,9 @@ public:
         if(head==NULL){
             head=tail=newNode;
             return;
-        }else{
-            newNode->next=head;
-            head=newNode;
         }
+        newNode->next=head;
+        head=newNode;
     }
     
     void addAtTail(int val) {
@@ -46,11 +45,10 @@ public:
         if(head==NULL){
             head=tail=newNode;
             return;
-        }else{
-            tail->next=newNode;
-            tail=newNode;
-            tail->next=NULL;
         }
+        tail->next=newNode;
+        tail=newNode;
+        tail->next=NULL;
     }
     
     void addAtIndex(int index, int val) {
@@ -59,33 +57,28 @@ public:
         else{
             Node* temp=head;
             for(int i=0;i<index-1;i++){
-                if(temp== NULL){
-                    return;
-                }
+                if(temp==NULL) return;
                 temp=temp->next;
             }
             if(temp==NULL) return;
-            Node* newNode=new Node(val);
-            
             if(temp==tail){
                 addAtTail(val);
                 return;
             }
-
+            Node* newNode=new Node(val);
             newNode->next=temp->next;
             temp->next=newNode;
         }
     }
+    
     void deleteAtHead(){
         if(head==NULL) return;
-        else{
-            Node* temp=head;
-            head=head->next;
-            delete temp;
+        Node* temp=head;
+        head=head->next;
+        delete temp;
 
-            if(head==NULL){
-                tail=NULL;
-            }
+        if(head==NULL){
+            tail=NULL;
         }
     }
     void deleteAtTail(){
@@ -95,44 +88,38 @@ public:
             head=tail=NULL;
             return;
         }
-        else{
+        Node* temp=head;
+        while(temp != NULL && temp->next != tail){
+            temp=temp->next;
+        }
+        if(temp==NULL) return;
+        Node* dummy=tail;
+        temp->next=NULL;
+        tail=temp;
+        delete dummy;
+
+    }
+
+    void deleteAtIndex(int index) {
+        if(index<0 || head==NULL) return;
+        if(index==0){
+            deleteAtHead();
+        }else{
             Node* temp=head;
-            while(temp != NULL &&temp->next != tail){
+            for(int i=0;i<index-1 && temp != NULL; i++){
                 temp=temp->next;
             }
-            delete tail;
-            tail=temp;
-            tail->next=NULL;
+            if(temp==NULL || temp->next==NULL) return;
+            if(temp->next==tail){
+                deleteAtTail();
+                return;
+            }
+            Node* dummy=temp->next;
+            temp->next=dummy->next;
+            delete dummy;
 
         }
     }
-   
-    void deleteAtIndex(int index) {
-        if(index < 0 || head == NULL) return;
-
-        if(index == 0) {
-            deleteAtHead();
-            return;
-        }
-
-        Node* temp = head;
-
-        for(int i = 0; i < index-1 && temp != NULL; i++) {
-            temp = temp->next;
-        }
-
-        if(temp == NULL || temp->next == NULL) return;
-
-        if(temp->next == tail) {
-            deleteAtTail();
-            return;
-        }
-
-        Node* dummy = temp->next;
-        temp->next = dummy->next;
-        delete dummy;
-    }
-
 };
 
 /**
