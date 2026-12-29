@@ -10,27 +10,20 @@
  */
 class Solution {
 public:
-    ListNode* middle(ListNode* head){
-        ListNode* slow=head;
-        ListNode* fast=head;
-
-        while(fast != NULL && fast->next != NULL){
-            slow=slow->next;
-            fast=fast->next->next;
-        }
-        return slow;
-    }
     ListNode* deleteMiddle(ListNode* head) {
         if(head==NULL || head->next==NULL){
             return NULL;
         }
-        ListNode* middleNode=middle(head);
-        ListNode* temp=head;
+        ListNode* slow=head;
+        ListNode* fast=head;
+        ListNode* prev=NULL;
 
-        while(temp != NULL && temp->next != middleNode){
-            temp=temp->next;
+        while(fast != NULL && fast->next != NULL){
+            prev=slow;
+            slow=slow->next;
+            fast=fast->next->next;
         }
-        temp->next=temp->next->next;
+        prev->next=slow->next;
         return head;
     }
 
