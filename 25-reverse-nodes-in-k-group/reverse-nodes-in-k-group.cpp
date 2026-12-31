@@ -11,28 +11,32 @@
 class Solution {
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
-        ListNode* temp=head;
-        int count=0;
-
-        while(count<k){
-            if(temp==NULL){
+        if(head==NULL || k<=1){
+            return head;
+        }
+        ListNode* check=head;
+        for(int i=0;i<k;i++){
+            if(!check){
                 return head;
             }
-            temp=temp->next;
-            count++;
+            check=check->next;
         }
-        ListNode* prevNode=reverseKGroup(temp,k);
 
-        temp=head;
-        count=0;
-        while(count<k){
-            ListNode* next=temp->next;
-            temp->next=prevNode;
-            prevNode=temp;
-            temp=next;
-            count++;
-
+        int cnt=0;
+        ListNode* prev=NULL;
+        ListNode* curr=head;
+        ListNode* next=NULL;
+        while(curr != NULL && cnt<k){
+            next=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=next;
+            cnt++;
         }
-        return prevNode;
+        if(next != NULL){
+            head->next=reverseKGroup(next,k);
+        }
+        return prev;
     }
+
 };
