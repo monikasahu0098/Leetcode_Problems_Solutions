@@ -11,29 +11,16 @@
  */
 class Solution {
 public:
+    void solve(TreeNode* root,vector<int>& result){
+        if(root==NULL) return;
+        
+        solve(root->left,result);
+        result.push_back(root->val);
+        solve(root->right,result);
+    }
     vector<int> inorderTraversal(TreeNode* root) {
-        TreeNode* curr=root;
-        vector<int>result;
-        while(curr != NULL){
-            if(curr->left == NULL){
-                result.push_back(curr->val);
-                curr=curr->right;
-            }else{
-                TreeNode* IP=curr->left;
-                while(IP->right != NULL && IP->right != curr){
-                    IP=IP->right;
-                }
-
-                if(IP->right == NULL){
-                    IP->right=curr;
-                    curr=curr->left;
-                }else{
-                    IP->right=NULL;
-                    result.push_back(curr->val);
-                    curr=curr->right;
-                }
-            }
-        }
+        vector<int> result;
+        solve(root,result);
         return result;
     }
 };
