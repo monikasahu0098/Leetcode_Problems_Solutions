@@ -11,9 +11,9 @@
  */
 class Solution {
 public:
-    void leverOrder(TreeNode* root, vector<vector<int>> &result){
-
+    void solveLevelOrder(TreeNode* root, vector<vector<int>> &result){
         if(root==NULL) return;
+
         queue<TreeNode*>q;
         q.push(root);
         q.push(NULL);
@@ -41,12 +41,11 @@ public:
             if(curr->right != NULL){
                 q.push(curr->right);
             }
-
         }
     }
     vector<vector<int>> levelOrder(TreeNode* root) {
         vector<vector<int>>result;
-        leverOrder(root,result);
+        solveLevelOrder(root,result);
         return result;
     }
 };
