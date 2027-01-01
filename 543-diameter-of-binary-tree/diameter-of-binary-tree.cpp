@@ -11,22 +11,42 @@
  */
 class Solution {
 public:
+    int ans=0;
     int depth(TreeNode* root){
-        if(root==NULL) return 0;
+        if(root==NULL) return 0;   
 
-        int leftDt=depth(root->left);
-        int rightDt=depth(root->right);
+        int left=depth(root->left);
+        int right=depth(root->right);
 
-        return max(leftDt,rightDt)+1;
+        ans=max(ans,left+right);
+
+        return max(left,right)+1;
     }
     int diameterOfBinaryTree(TreeNode* root) {
-        if(root==NULL) return 0;
-
-        int leftDiameter=diameterOfBinaryTree(root->left);
-        int rightDiameter=diameterOfBinaryTree(root->right);
-
-        int curr=depth(root->left)+depth(root->right);
-
-        return max(curr, max(leftDiameter, rightDiameter));
+        depth(root);
+        return ans;
     }
 };
+
+
+// class Solution {
+// public:
+//     int depth(TreeNode* root){
+//         if(root==NULL) return 0;
+
+//         int leftDt=depth(root->left);
+//         int rightDt=depth(root->right);
+
+//         return max(leftDt,rightDt)+1;
+//     }
+//     int diameterOfBinaryTree(TreeNode* root) {
+//         if(root==NULL) return 0;
+
+//         int leftDiameter=diameterOfBinaryTree(root->left);
+//         int rightDiameter=diameterOfBinaryTree(root->right);
+
+//         int curr=depth(root->left)+depth(root->right);
+
+//         return max(curr, max(leftDiameter, rightDiameter));
+//     }
+// };
